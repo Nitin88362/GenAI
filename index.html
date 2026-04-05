@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nitin Dashboard - AI Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">💬 Nitin AI</h1>
+                <button class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+            </div>
+
+            <div class="history-section">
+                <h3 class="section-title">History</h3>
+                <div class="history-list" id="historyList">
+                    <p class="empty-message">No chats yet</p>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="settings-btn" id="settingsBtn">⚙️ Settings</button>
+                <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+                    <h2 id="chatTitle">Welcome to Nitin AI Chat</h2>
+                </div>
+                <div class="header-right">
+                    <span class="user-info">👤 User</span>
+                </div>
+            </header>
+
+            <div class="chat-container">
+                <div class="messages" id="messagesContainer">
+                    <div class="welcome-message">
+                        <h2>Welcome to Nitin AI 🤖</h2>
+                        <p>Start chatting with AI to explore amazing possibilities</p>
+                        <div class="quick-prompts">
+                            <button class="quick-prompt" data-prompt="Explain how AI works">Explain AI</button>
+                            <button class="quick-prompt" data-prompt="What is machine learning?">Machine Learning</button>
+                            <button class="quick-prompt" data-prompt="Tell me a fun fact">Fun Fact</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <form class="chat-form" id="chatForm">
+                        <input
+                            type="text"
+                            id="messageInput"
+                            placeholder="Ask me anything..."
+                            autocomplete="off"
+                        />
+                        <button type="submit" class="send-btn" id="sendBtn">
+                            <span>Send</span>
+                            <span class="send-icon">➤</span>
+                        </button>
+                    </form>
+
+                    <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>AI is thinking...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-btn" id="closeSettingsBtn">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="apiKeyInput">API Key</label>
+                    <input
+                        type="password"
+                        id="apiKeyInput"
+                        placeholder="Enter your API key"
+                        class="text-input"
+                    />
+                </div>
+
+                <div class="setting-item">
+                    <label for="modelSelect">Model Selection</label>
+                    <select id="modelSelect" class="select-input">
+                        <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended)</option>
+                        <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="temperatureSlider">
+                        Response Temperature: <span id="tempValue">0.7</span>
+                    </label>
+                    <input
+                        type="range"
+                        id="temperatureSlider"
+                        min="0"
+                        max="1"
+                        step="0.1"
+                        value="0.7"
+                        class="slider"
+                    />
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-secondary" id="resetSettingsBtn">Reset</button>
+                <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chat.js"></script>
+</body>
+</html>
