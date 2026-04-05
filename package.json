@@ -1,16 +1,12 @@
 {
   "name": "genai",
   "version": "1.0.0",
-  "description": "",
+  "description": "Nitin AI Chat App",
   "license": "ISC",
-  "author": "",
+  "author": "Nitin Singh",
   "type": "module",
-  "main": "Index.js",
+  "main": "server.cjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "dependencies": {
-    "@google/genai": "^1.48.0",
-    "readline-sync": "^1.4.10"
+    "start": "node server.cjs"
   }
 }
